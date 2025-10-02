@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - PowerPay</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="customer-body">
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">PowerPay</h1>
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="#bills">My Bills</a></li>
+                    <li><a href="#profile">Profile</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">Customer User</span>
+                        <span class="user-role">Customer</span>
+                    </div>
+                    <button id="logoutBtn" class="btn-secondary">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="customer-main">
+        <div class="container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h2>Welcome back, <span id="userNameDisplay"></span>!</h2>
+                <p>Manage your electricity bills and payments</p>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <div class="action-card">
+                    <h3>💳 Pay Bill</h3>
+                    <p>Pay your outstanding bills quickly</p>
+                    <form id="payForm" class="inline-form">
+                        <div class="form-group">
+                            <label for="billSelect">Select Bill</label>
+                            <select id="billSelect" required>
+                                <option value="">Choose a bill to pay</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Pay Selected Bill</button>
+                    </form>
+                </div>
+
+                <div class="action-card">
+                    <h3>📋 View Bills</h3>
+                    <p>Check your billing history</p>
+                    <button id="viewBillsBtn" class="btn-secondary">View All Bills</button>
+                </div>
+            </section>
+
+            <!-- Bills Section -->
+            <section id="billsSection" class="bills-section">
+                <div class="section-header">
+                    <h2>Your Bills</h2>
+                    <button id="hideBillsBtn" class="btn-secondary">Hide Bills</button>
+                </div>
+                <div id="billsList" class="bills-grid"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section class="profile-section">
+                <h2>Profile Information</h2>
+                <form id="profileForm" class="profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileContact">Contact Number</label>
+                            <input type="text" id="profileContact" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileAddress">Address</label>
+                            <textarea id="profileAddress" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Profile</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="/public/app.js"></script>
+    <script src="/public/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "powerpay-beta",
+  "version": "1.0.0",
+  "description": "Electricity Billing System",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "oracledb": "^6.2.0"
+  },
+  "keywords": ["billing", "electricity", "oracle"],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PowerPay</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">PowerPay</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#customers" class="nav-link" data-section="customers">Customers</a></li>
+                    <li><a href="#meters" class="nav-link" data-section="meters">Meters</a></li>
+                    <li><a href="#bills" class="nav-link" data-section="bills">Bills</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">Administrator</span>
+                </div>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2 id="sectionTitle">Dashboard</h2>
+            </header>
+
+            <div class="content-area">
+                <section id="dashboard-section" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Customers</h3>
+                            <p id="totalCustomers">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Meters</h3>
+                            <p id="totalMeters">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Bills</h3>
+                            <p id="totalBills">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Paid Bills</h3>
+                            <p id="paidBills">-</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="customers-section" class="section">
+                    <div class="section-header">
+                        <h3>Customers</h3>
+                        <button id="addCustomerBtn" class="btn-primary">Add Customer</button>
+                    </div>
+                    <div id="customersList" class="data-table"></div>
+                </section>
+
+                <section id="meters-section" class="section">
+                    <div class="section-header">
+                        <h3>Meters</h3>
+                        <button id="addMeterBtn" class="btn-primary">Add Meter</button>
+                    </div>
+                    <div id="metersList" class="data-table"></div>
+                </section>
+
+                <section id="bills-section" class="section">
+                    <div class="section-header">
+                        <h3>Bills</h3>
+                        <button id="generateBillBtn" class="btn-primary">Generate Bill</button>
+                    </div>
+                    <div id="billsList" class="data-table"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals for forms -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add Customer</h3>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label for="custName">Name</label>
+                    <input type="text" id="custName" required>
+                </div>
+                <div class="form-group">
+                    <label for="custEmail">Email</label>
+                    <input type="email" id="custEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="custContact">Contact</label>
+                    <input type="text" id="custContact" required>
+                </div>
+                <div class="form-group">
+                    <label for="custAddress">Address</label>
+                    <textarea id="custAddress" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="meterModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add Meter</h3>
+            <form id="meterForm">
+                <div class="form-group">
+                    <label for="customerId">Customer</label>
+                    <select id="customerId" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="meterType">Type</label>
+                    <input type="text" id="meterType" value="residential">
+                </div>
+                <div class="form-group">
+                    <label for="installDate">Installation Date</label>
+                    <input type="date" id="installDate" required>
+                </div>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="billModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Generate Bill</h3>
+            <form id="billForm">
+                <div class="form-group">
+                    <label for="billCustomerId">Customer</label>
+                    <select id="billCustomerId" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="billMeterId">Meter ID</label>
+                    <input type="text" id="billMeterId" readonly required>
+                </div>
+                <div class="form-group">
+                    <label for="monthYear">Month-Year</label>
+                    <input type="month" id="monthYear" required>
+                </div>
+                <div class="form-group">
+                    <label for="units">Units Consumed</label>
+                    <input type="number" id="units" required>
+                </div>
+                <button type="submit" class="btn-primary">Generate</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/public/app.js"></script>
+    <script src="/public/admin.js"></script>
+</body>
+</html>
