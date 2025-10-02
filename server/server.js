@@ -802,7 +802,7 @@ async function handlePayBill(res, data, req) {
 }
 
 // Start server
-const PORT = 3000;
+const PORT = 8000;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -82,7 +82,7 @@ const dbConfig = {
 npm start
 ```
 
-The server will start on `http://localhost:3000`.
+The server will start on `http://localhost:8000`.
 
 ## Usage
 
@@ -141,3 +141,57 @@ PowerPay/
 ## License
 
 ISC
+
+## API Endpoints
+
+This document lists all available API endpoints, categorized by **Public** and **Private**, along with role permissions.
+
+---
+
+### 🔓 Public Endpoints
+
+| Method | Endpoint         | Description                    | Permissions |
+|--------|-----------------|--------------------------------|-------------|
+| GET    | `/`             | Serve landing page             | Anyone      |
+| GET    | `/login`        | Serve login page               | Anyone      |
+| GET    | `/signup`       | Serve signup page              | Anyone      |
+| POST   | `/api/login`    | Login with email & password    | Anyone      |
+| POST   | `/api/signup`   | Create a new customer account  | Anyone      |
+
+---
+
+### 🔐 Private (Customer)
+
+| Method | Endpoint                  | Description                           | Permissions |
+|--------|---------------------------|---------------------------------------|-------------|
+| GET    | `/dashboard`              | Customer dashboard page               | Customer only |
+| GET    | `/api/customer/bills`     | Get customer’s bills list             | Customer only |
+| POST   | `/api/customer/pay`       | Pay a specific bill                   | Customer only |
+| POST   | `/api/logout`             | Logout current session                | Authenticated (Customer/Admin) |
+
+---
+
+### 🔐 Private (Admin)
+
+| Method | Endpoint                        | Description                                   | Permissions |
+|--------|---------------------------------|-----------------------------------------------|-------------|
+| GET    | `/admin/login`                  | Admin login page                              | Anyone      |
+| GET    | `/admin`                        | Admin dashboard page                          | Admin only  |
+| GET    | `/api/admin/customers`          | Fetch all customer accounts                   | Admin only  |
+| POST   | `/api/admin/customers`          | Create a new customer                         | Admin only  |
+| PUT    | `/api/admin/customers/:id`      | Update an existing customer                   | Admin only  |
+| DELETE | `/api/admin/customers/:id`      | Delete a customer account                     | Admin only  |
+| GET    | `/api/admin/meters`             | Fetch all meters                              | Admin only  |
+| POST   | `/api/admin/meters`             | Add a new meter                               | Admin only  |
+| PUT    | `/api/admin/meters/:id`         | Update an existing meter                      | Admin only  |
+| DELETE | `/api/admin/meters/:id`         | Delete a meter                                | Admin only  |
+| GET    | `/api/admin/bills`              | Fetch all bills                               | Admin only  |
+| POST   | `/api/admin/bills`              | Generate a new bill                           | Admin only  |
+
+---
+
+### Notes
+- Authentication is session-based (`session_token` cookie).
+- Customers and Admins have different dashboards.
+- Only **admins** can manage users, meters, and bills.
+- Customers can only view and pay their own bills.
